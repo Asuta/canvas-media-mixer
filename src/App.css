@@ -1,0 +1,359 @@
+.app-shell {
+  display: grid;
+  grid-template-rows: 54px minmax(0, 1fr);
+  width: 100vw;
+  min-width: 320px;
+  height: 100vh;
+  overflow: hidden;
+  color: #eef4ff;
+  background: #0d1117;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(9, 12, 17, 0.96);
+}
+
+.file-button,
+.drop-start {
+  cursor: pointer;
+}
+
+.file-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid rgba(88, 213, 255, 0.35);
+  border-radius: 7px;
+  color: #081018;
+  background: #58d5ff;
+  font-size: 14px;
+  font-weight: 740;
+  box-shadow: 0 12px 28px rgba(88, 213, 255, 0.16);
+}
+
+.file-button input,
+.drop-start input {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.zoom-readout {
+  min-width: 54px;
+  color: #a9b7c8;
+  font-size: 12px;
+  font-weight: 760;
+  text-align: right;
+}
+
+.workspace {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 0% 0%, rgba(88, 213, 255, 0.1), transparent 28%),
+    #11151e;
+}
+
+.stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #10131a;
+  cursor: grab;
+}
+
+.stage.panning {
+  cursor: grabbing;
+}
+
+.stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.drop-start {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  display: flex;
+  width: min(380px, calc(100% - 40px));
+  min-height: 162px;
+  transform: translate(-50%, -50%);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 1px dashed rgba(88, 213, 255, 0.45);
+  border-radius: 8px;
+  color: #dbeaff;
+  background: rgba(12, 18, 28, 0.86);
+  text-align: center;
+}
+
+.drop-start strong {
+  font-size: 18px;
+}
+
+.drop-start span {
+  max-width: 270px;
+  color: #9da9b8;
+  font-size: 13px;
+}
+
+.media-frame {
+  position: absolute;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 6px;
+  background: rgba(8, 12, 18, 0.05);
+  outline: 1px solid transparent;
+  user-select: none;
+  touch-action: none;
+  cursor: move;
+}
+
+.media-frame.selected {
+  border-color: #58d5ff;
+  outline-color: rgba(88, 213, 255, 0.32);
+}
+
+.frame-label {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 28px;
+  padding: 0 9px;
+  border-radius: 5px 5px 0 0;
+  color: #eaf6ff;
+  background: rgba(4, 7, 11, 0.62);
+  font-size: 11px;
+  font-weight: 750;
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+.media-frame:hover .frame-label,
+.media-frame.selected .frame-label {
+  opacity: 1;
+}
+
+.frame-label span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.frame-label span:last-child {
+  color: #58d5ff;
+  text-transform: uppercase;
+}
+
+.frame-controls {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: grid;
+  grid-template-columns: auto minmax(56px, 1fr) auto;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 6px;
+  border-radius: 0 0 5px 5px;
+  background: rgba(4, 7, 11, 0.74);
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+.media-frame:hover .frame-controls,
+.media-frame.selected .frame-controls {
+  opacity: 1;
+}
+
+.frame-controls button {
+  min-width: 46px;
+  height: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 6px;
+  color: #eef4ff;
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 12px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.frame-controls input {
+  width: 100%;
+  accent-color: #58d5ff;
+}
+
+.frame-controls span {
+  min-width: 70px;
+  color: #a9b7c8;
+  font-size: 11px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.resize-handle {
+  position: absolute;
+  border: 0;
+  background: transparent;
+  touch-action: none;
+}
+
+.resize-handle::after {
+  position: absolute;
+  border: 1px solid rgba(8, 16, 24, 0.85);
+  border-radius: 4px;
+  background: #58d5ff;
+  content: "";
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+.media-frame:hover .resize-handle::after,
+.media-frame.selected .resize-handle::after {
+  opacity: 1;
+}
+
+.resize-n,
+.resize-s {
+  left: 18px;
+  width: calc(100% - 36px);
+  height: 12px;
+  cursor: ns-resize;
+}
+
+.resize-n {
+  top: -6px;
+}
+
+.resize-s {
+  bottom: -6px;
+}
+
+.resize-e,
+.resize-w {
+  top: 18px;
+  width: 12px;
+  height: calc(100% - 36px);
+  cursor: ew-resize;
+}
+
+.resize-e {
+  right: -6px;
+}
+
+.resize-w {
+  left: -6px;
+}
+
+.resize-ne,
+.resize-se,
+.resize-sw,
+.resize-nw {
+  width: 18px;
+  height: 18px;
+}
+
+.resize-ne {
+  top: -8px;
+  right: -8px;
+  cursor: nesw-resize;
+}
+
+.resize-se {
+  right: -8px;
+  bottom: -8px;
+  cursor: nwse-resize;
+}
+
+.resize-sw {
+  bottom: -8px;
+  left: -8px;
+  cursor: nesw-resize;
+}
+
+.resize-nw {
+  top: -8px;
+  left: -8px;
+  cursor: nwse-resize;
+}
+
+.resize-ne::after,
+.resize-se::after,
+.resize-sw::after,
+.resize-nw::after {
+  inset: 4px;
+}
+
+.resize-n::after,
+.resize-s::after {
+  top: 4px;
+  left: 50%;
+  width: 28px;
+  height: 4px;
+  transform: translateX(-50%);
+}
+
+.resize-e::after,
+.resize-w::after {
+  top: 50%;
+  left: 4px;
+  width: 4px;
+  height: 28px;
+  transform: translateY(-50%);
+}
+
+.context-menu {
+  position: fixed;
+  z-index: 1000;
+  display: flex;
+  width: 156px;
+  flex-direction: column;
+  padding: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  background: #111720;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.35);
+}
+
+.context-menu button {
+  height: 32px;
+  border: 0;
+  border-radius: 6px;
+  color: #ddeaff;
+  background: transparent;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.context-menu button:hover {
+  background: rgba(88, 213, 255, 0.12);
+}
+
+.hidden-media {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
